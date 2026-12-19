@@ -103,8 +103,8 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+      <div className="card-surface hero-banner rounded-2xl p-6 shadow-xs sm:p-8">
+        <h1 className="text-gradient text-2xl font-extrabold tracking-tight">
           Mini Tools
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -114,7 +114,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* A. DBATU SGPA Calculator */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
+        <section className="card-surface rounded-xl p-6 shadow-xs lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
@@ -128,14 +128,14 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
               <button
                 type="button"
                 onClick={() => setShowScale((prev) => !prev)}
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 btn-secondary"
               >
                 {showScale ? "Hide Grade Table" : "DBATU Grade Table"}
               </button>
               <button
                 type="button"
                 onClick={resetSgpa}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 btn-secondary"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -195,7 +195,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
                       updateRow(row.id, "subjectName", e.target.value)
                     }
                     placeholder={`Subject ${idx + 1} name`}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
                   />
                 </div>
 
@@ -208,7 +208,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
                     value={row.credits}
                     onChange={(e) => updateRow(row.id, "credits", e.target.value)}
                     placeholder="Credits"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
                   />
                 </div>
 
@@ -217,7 +217,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
                     aria-label={`Subject ${idx + 1} grade`}
                     value={row.grade}
                     onChange={(e) => updateRow(row.id, "grade", e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
                   >
                     <option value="">Select Grade</option>
                     {DBATU_GRADE_SCALE.map((g) => (
@@ -251,7 +251,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
           <button
             type="button"
             onClick={addRow}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 btn-secondary"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Subject Row</span>
@@ -272,7 +272,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Calculated DBATU SGPA
                   </p>
-                  <p className="mt-1 text-3xl font-bold text-[#1e3a8a]">
+                  <p className="mt-1 text-3xl font-bold text-indigo-700">
                     {sgpaResult.sgpa?.toFixed(2)}
                   </p>
                   {sgpaResult.hasFailGrade && (
@@ -307,7 +307,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
         </section>
 
         {/* B. Attendance Calculator */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
+        <section className="card-surface rounded-xl p-6 shadow-xs lg:col-span-5">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
@@ -323,7 +323,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
                 setConductedInput("");
                 setAttendedInput("");
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 btn-secondary"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -346,7 +346,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
                 value={conductedInput}
                 onChange={(e) => setConductedInput(e.target.value)}
                 placeholder="e.g. 40"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
@@ -365,7 +365,7 @@ export default function MiniToolsClient({ subjects }: MiniToolsClientProps) {
                 value={attendedInput}
                 onChange={(e) => setAttendedInput(e.target.value)}
                 placeholder="e.g. 28"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
           </div>

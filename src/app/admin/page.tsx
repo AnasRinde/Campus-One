@@ -53,14 +53,14 @@ export default async function SuperAdminDashboardPage() {
   return (
     <PortalShell profile={profile}>
       <div className="space-y-6">
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
+        <section className="card-surface hero-banner rounded-2xl p-6 shadow-xs sm:p-8">
+          <p className="relative z-10 text-xs font-bold uppercase tracking-wider text-indigo-700">
             Super Admin Control Center · CampusOne
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
-            Welcome, {profile.full_name}
+          <h1 className="relative z-10 mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Welcome, <span className="text-gradient">{profile.full_name}</span>
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="relative z-10 mt-1 text-sm text-slate-600">
             Full administrative control over users, subjects, notices, faculty notes, and question papers.
           </p>
         </section>
@@ -69,72 +69,87 @@ export default async function SuperAdminDashboardPage() {
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <Link
             href="/notices"
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-blue-300"
+            style={{ "--i": 1 } as React.CSSProperties}
+            className="group card-surface card-hover accent-rose rounded-2xl p-4 shadow-xs"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">Notices</span>
-              <Bell className="h-4 w-4 text-[#1e3a8a]" />
+              <span className="text-xs font-semibold text-slate-500">Notices</span>
+              <span className="icon-tile h-8 w-8 rounded-lg">
+                <Bell className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+            <p className="text-gradient mt-2 text-3xl font-extrabold">
               {noticesCount ?? 0}
             </p>
-            <p className="mt-1 text-xs text-[#1e3a8a]">Manage notices &rarr;</p>
+            <p className="mt-1 text-xs text-indigo-700">Manage notices &rarr;</p>
           </Link>
 
           <Link
             href="/faculty-notes"
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-blue-300"
+            style={{ "--i": 2 } as React.CSSProperties}
+            className="group card-surface card-hover accent-violet rounded-2xl p-4 shadow-xs"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">Faculty Notes</span>
-              <FileText className="h-4 w-4 text-[#1e3a8a]" />
+              <span className="text-xs font-semibold text-slate-500">Faculty Notes</span>
+              <span className="icon-tile h-8 w-8 rounded-lg">
+                <FileText className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+            <p className="text-gradient mt-2 text-3xl font-extrabold">
               {notesCount ?? 0}
             </p>
-            <p className="mt-1 text-xs text-[#1e3a8a]">Manage notes &rarr;</p>
+            <p className="mt-1 text-xs text-indigo-700">Manage notes &rarr;</p>
           </Link>
 
           <Link
             href="/question-papers"
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-blue-300"
+            style={{ "--i": 3 } as React.CSSProperties}
+            className="group card-surface card-hover accent-amber rounded-2xl p-4 shadow-xs"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">Question Papers</span>
-              <FileSpreadsheet className="h-4 w-4 text-[#1e3a8a]" />
+              <span className="text-xs font-semibold text-slate-500">Question Papers</span>
+              <span className="icon-tile h-8 w-8 rounded-lg">
+                <FileSpreadsheet className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+            <p className="text-gradient mt-2 text-3xl font-extrabold">
               {papersCount ?? 0}
             </p>
-            <p className="mt-1 text-xs text-[#1e3a8a]">Manage papers &rarr;</p>
+            <p className="mt-1 text-xs text-indigo-700">Manage papers &rarr;</p>
           </Link>
 
           <Link
             href="/repository"
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-blue-300"
+            style={{ "--i": 4 } as React.CSSProperties}
+            className="group card-surface card-hover accent-sky rounded-2xl p-4 shadow-xs"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">Repository</span>
-              <BookOpen className="h-4 w-4 text-[#1e3a8a]" />
+              <span className="text-xs font-semibold text-slate-500">Repository</span>
+              <span className="icon-tile h-8 w-8 rounded-lg">
+                <BookOpen className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+            <p className="text-gradient mt-2 text-3xl font-extrabold">
               {subjectsList.length}
             </p>
-            <p className="mt-1 text-xs text-[#1e3a8a]">View subjects &rarr;</p>
+            <p className="mt-1 text-xs text-indigo-700">View subjects &rarr;</p>
           </Link>
 
           <Link
             href="/directory"
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-blue-300"
+            style={{ "--i": 5 } as React.CSSProperties}
+            className="group card-surface card-hover accent-indigo rounded-2xl p-4 shadow-xs"
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">Accounts</span>
-              <Users className="h-4 w-4 text-[#1e3a8a]" />
+              <span className="text-xs font-semibold text-slate-500">Accounts</span>
+              <span className="icon-tile h-8 w-8 rounded-lg">
+                <Users className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+            <p className="text-gradient mt-2 text-3xl font-extrabold">
               {usersList.length}
             </p>
-            <p className="mt-1 text-xs text-[#1e3a8a]">Student directory &rarr;</p>
+            <p className="mt-1 text-xs text-indigo-700">Student directory &rarr;</p>
           </Link>
         </section>
 
@@ -148,9 +163,9 @@ export default async function SuperAdminDashboardPage() {
         <div className="flex justify-end">
           <Link
             href="/mini-tools"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 btn-secondary"
           >
-            <Calculator className="h-4 w-4 text-[#1e3a8a]" />
+            <Calculator className="h-4 w-4 text-indigo-700" />
             <span>Open Mini Tools</span>
           </Link>
         </div>

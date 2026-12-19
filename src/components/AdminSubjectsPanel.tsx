@@ -156,7 +156,7 @@ export default function AdminSubjectsPanel({
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+    <section className="card-surface rounded-xl p-6 shadow-xs">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-base font-semibold text-slate-900">
@@ -169,7 +169,7 @@ export default function AdminSubjectsPanel({
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 btn-secondary"
         >
           <Plus className="h-4 w-4" />
           <span>Add Subject</span>
@@ -216,7 +216,7 @@ export default function AdminSubjectsPanel({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Data Structures and Algorithms"
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
             <div>
@@ -229,7 +229,7 @@ export default function AdminSubjectsPanel({
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="e.g. DSA"
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
             <div>
@@ -242,7 +242,7 @@ export default function AdminSubjectsPanel({
                 value={shortCode}
                 onChange={(e) => setShortCode(e.target.value)}
                 placeholder="e.g. DSA"
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
             <div>
@@ -256,7 +256,7 @@ export default function AdminSubjectsPanel({
                 value={defaultCredits}
                 onChange={(e) => setDefaultCredits(e.target.value)}
                 placeholder="Leave blank if configurable"
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
             <div>
@@ -267,7 +267,7 @@ export default function AdminSubjectsPanel({
                 type="number"
                 value={displayOrder}
                 onChange={(e) => setDisplayOrder(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
             <div className="flex items-end pb-2">
@@ -276,7 +276,7 @@ export default function AdminSubjectsPanel({
                   type="checkbox"
                   checked={isComingSoon}
                   onChange={(e) => setIsComingSoon(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-[#1e3a8a]"
+                  className="h-4 w-4 rounded border-slate-300 text-indigo-700"
                 />
                 <span>Show &ldquo;COMING SOON&rdquo; badge</span>
               </label>
@@ -291,14 +291,14 @@ export default function AdminSubjectsPanel({
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 btn-secondary"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e3a8a] px-4 py-2 text-xs font-medium text-white hover:bg-[#172e6e] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg btn-primary px-4 py-2 text-xs font-medium text-white disabled:opacity-60"
             >
               {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>{editing ? "Save Subject" : "Add Subject"}</span>
@@ -315,7 +315,7 @@ export default function AdminSubjectsPanel({
           >
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-[#1e3a8a]">
+                <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
                   {subj.short_code}
                 </span>
                 {subj.is_coming_soon && (

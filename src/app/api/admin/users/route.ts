@@ -77,6 +77,7 @@ export async function POST(request: Request) {
     full_name?: string;
     role?: UserRole;
     is_repo_admin?: boolean;
+    can_post_community?: boolean;
     roll_number?: string | null;
     department?: string;
     academic_year?: string;
@@ -140,6 +141,7 @@ export async function POST(request: Request) {
         full_name: fullName,
         role,
         is_repo_admin: role === "super_admin" ? true : Boolean(body.is_repo_admin),
+        can_post_community: role === "student" ? Boolean(body.can_post_community) : false,
         roll_number: body.roll_number?.trim() || null,
         department: body.department?.trim() || "Information Technology",
         academic_year:

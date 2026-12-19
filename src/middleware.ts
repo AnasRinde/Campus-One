@@ -12,6 +12,7 @@ const PROTECTED_PREFIXES = [
   "/question-papers",
   "/mini-tools",
   "/directory",
+  "/community",
 ];
 
 export async function middleware(request: NextRequest) {

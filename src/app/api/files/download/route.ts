@@ -5,6 +5,8 @@ import { getCurrentProfile } from "@/lib/auth";
 const ALLOWED_BUCKETS = new Set([
   "campusone-faculty-notes",
   "campusone-question-papers",
+  "campusone-repository",
+  "campusone-community",
 ]);
 
 export async function GET(request: Request) {

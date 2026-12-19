@@ -35,3 +35,15 @@ export function canManageFacultyNotes(
 ): boolean {
   return profile.role === "faculty" || profile.role === "super_admin";
 }
+
+export function canManageRepository(
+  profile: Pick<CampusOneProfile, "role" | "is_repo_admin">
+): boolean {
+  return profile.role === "super_admin" || profile.is_repo_admin === true;
+}
+
+export function canPostCommunity(
+  profile: Pick<CampusOneProfile, "role" | "can_post_community">
+): boolean {
+  return profile.role === "super_admin" || profile.can_post_community === true;
+}

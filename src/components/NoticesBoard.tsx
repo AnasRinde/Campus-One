@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Bell, Pin, Plus, Pencil, Trash2, Loader2, X } from "lucide-react";
+import { notifyPush } from "@/lib/push-client";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { formatDate } from "@/lib/format";
 import type { CampusOneProfile, NoticeItem } from "@/lib/types";
@@ -129,6 +130,7 @@ export default function NoticesBoard({
           setError(err.message);
           return;
         }
+        notifyPush("notice", (data as NoticeItem).id);
         setNotices((prev) =>
           [data as NoticeItem, ...prev].sort(
             (a, b) =>
@@ -164,9 +166,9 @@ export default function NoticesBoard({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 card-surface hero-banner rounded-2xl p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-gradient text-2xl font-extrabold tracking-tight">
             Notices & Announcements
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -181,7 +183,7 @@ export default function NoticesBoard({
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
               filterImportant
                 ? "border-amber-300 bg-amber-50 text-amber-900"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                : "border-slate-300 bg-white text-slate-700 btn-secondary"
             }`}
           >
             <Pin className="h-3.5 w-3.5" />
@@ -192,7 +194,7 @@ export default function NoticesBoard({
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e3a8a] px-4 py-2 text-xs font-medium text-white hover:bg-[#172e6e]"
+              className="inline-flex items-center gap-1.5 rounded-lg btn-primary px-4 py-2 text-xs font-medium text-white"
             >
               <Plus className="h-4 w-4" />
               <span>Publish Notice</span>
@@ -210,7 +212,7 @@ export default function NoticesBoard({
       {showForm && canPublish && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs"
+          className="card-surface rounded-xl p-6 shadow-xs"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-slate-900">
@@ -236,7 +238,7 @@ export default function NoticesBoard({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. SY IT Internal Assessment Schedule"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
@@ -250,7 +252,7 @@ export default function NoticesBoard({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Write clear instructions or details for students..."
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-800 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
@@ -259,7 +261,7 @@ export default function NoticesBoard({
                 type="checkbox"
                 checked={isImportant}
                 onChange={(e) => setIsImportant(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-[#1e3a8a]"
+                className="h-4 w-4 rounded border-slate-300 text-indigo-700"
               />
               <span>Mark as Important Notice (highlighted at top)</span>
             </label>
@@ -270,14 +272,14 @@ export default function NoticesBoard({
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 btn-secondary"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#1e3a8a] px-4 py-2 text-sm font-medium text-white hover:bg-[#172e6e] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-lg btn-primary px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
               >
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{editing ? "Update Notice" : "Publish Notice"}</span>
@@ -325,7 +327,7 @@ export default function NoticesBoard({
                     <button
                       type="button"
                       onClick={() => openEdit(notice)}
-                      className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 btn-secondary hover:text-slate-900"
                       title="Edit notice"
                     >
                       <Pencil className="h-4 w-4" />

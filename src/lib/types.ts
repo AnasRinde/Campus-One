@@ -6,6 +6,7 @@ export interface CampusOneProfile {
   email: string;
   role: UserRole;
   is_repo_admin: boolean;
+  can_post_community: boolean;
   roll_number: string | null;
   department: string;
   academic_year: string;
@@ -82,4 +83,55 @@ export interface QuestionPaperItem {
     name: string;
     short_code: string;
   } | null;
+}
+
+export interface RepoFolder {
+  id: string;
+  subject_id: string;
+  parent_id: string | null;
+  name: string;
+  created_by: string | null;
+  created_at: string;
+}
+
+export interface RepoFile {
+  id: string;
+  subject_id: string;
+  folder_id: string | null;
+  title: string;
+  file_path: string;
+  file_name: string;
+  file_size: number | null;
+  mime_type: string | null;
+  uploaded_by: string | null;
+  uploader_name: string;
+  created_at: string;
+}
+
+export interface SubjectStats {
+  subject_id: string;
+  file_count: number;
+  folder_count: number;
+}
+
+export interface CommunityNotice {
+  id: string;
+  title: string;
+  description: string;
+  posted_by: string | null;
+  poster_name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CommunityFile {
+  id: string;
+  title: string;
+  description: string | null;
+  file_path: string;
+  file_name: string;
+  file_size: number | null;
+  posted_by: string | null;
+  poster_name: string;
+  created_at: string;
 }

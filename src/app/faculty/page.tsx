@@ -54,14 +54,14 @@ export default async function FacultyDashboardPage() {
   return (
     <PortalShell profile={profile}>
       <div className="space-y-6">
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <section className="card-surface hero-banner rounded-2xl p-6 shadow-xs sm:p-8">
+          <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
+              <p className="text-xs font-bold uppercase tracking-wider text-indigo-700">
                 Faculty Workspace · DBATU SY IT
               </p>
-              <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
-                Welcome, {profile.full_name}
+              <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                Welcome, <span className="text-gradient">{profile.full_name}</span>
               </h1>
               <p className="mt-1 text-sm text-slate-600">
                 Upload PDF notes for students, publish official notices, and manage your resources.
@@ -70,14 +70,14 @@ export default async function FacultyDashboardPage() {
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/faculty-notes"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#1e3a8a] px-4 py-2 text-sm font-medium text-white hover:bg-[#172e6e]"
+                className="inline-flex items-center gap-2 rounded-xl btn-primary px-4 py-2.5 text-sm font-semibold text-white"
               >
                 <Upload className="h-4 w-4" />
                 <span>Upload Notes</span>
               </Link>
               <Link
                 href="/notices"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 btn-secondary"
               >
                 <Megaphone className="h-4 w-4" />
                 <span>Publish Notice</span>
@@ -85,7 +85,7 @@ export default async function FacultyDashboardPage() {
             </div>
           </div>
           {profile.is_repo_admin && (
-            <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800">
+            <div className="animate-pop-in relative z-10 mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">
               <ShieldCheck className="h-4 w-4" />
               <span>
                 You also hold Repository Admin permission to upload and manage Question Papers.
@@ -96,18 +96,18 @@ export default async function FacultyDashboardPage() {
 
         {/* Stats Row */}
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-medium text-slate-500">Your Uploaded Notes</p>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+          <div className="card-surface card-hover accent-indigo rounded-2xl p-5 shadow-xs" style={{ "--i": 1 } as React.CSSProperties}>
+            <p className="text-xs font-semibold text-slate-500">Your Uploaded Notes</p>
+            <p className="text-gradient mt-2 text-3xl font-extrabold">
               {myNotesCount ?? 0}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               Out of {totalNotesCount ?? 0} total faculty notes
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-medium text-slate-500">Your Published Notices</p>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+          <div className="card-surface card-hover accent-rose rounded-2xl p-5 shadow-xs" style={{ "--i": 2 } as React.CSSProperties}>
+            <p className="text-xs font-semibold text-slate-500">Your Published Notices</p>
+            <p className="text-gradient mt-2 text-3xl font-extrabold">
               {myNoticesCount ?? 0}
             </p>
             <p className="mt-1 text-xs text-slate-500">
@@ -116,66 +116,73 @@ export default async function FacultyDashboardPage() {
           </div>
           <Link
             href="/repository"
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs hover:border-blue-300"
+            style={{ "--i": 3 } as React.CSSProperties}
+            className="group card-surface card-hover accent-sky rounded-2xl p-5 shadow-xs"
           >
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">Academic Repository</p>
-              <BookOpen className="h-4 w-4 text-[#1e3a8a]" />
+              <p className="text-xs font-semibold text-slate-500">Academic Repository</p>
+              <span className="icon-tile h-8 w-8 rounded-lg">
+                <BookOpen className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-base font-semibold text-slate-900">SY IT Subjects</p>
-            <p className="mt-1 text-xs text-[#1e3a8a]">View 9 subjects &rarr;</p>
+            <p className="mt-2 text-base font-bold text-slate-900">SY IT Subjects</p>
+            <p className="mt-1 text-xs text-indigo-700">View 9 subjects &rarr;</p>
           </Link>
           <Link
             href={profile.is_repo_admin ? "/question-papers" : "/directory"}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs hover:border-blue-300"
+            style={{ "--i": 4 } as React.CSSProperties}
+            className="group card-surface card-hover accent-amber rounded-2xl p-5 shadow-xs"
           >
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">
+              <p className="text-xs font-semibold text-slate-500">
                 {profile.is_repo_admin ? "Question Papers" : "Student Directory"}
               </p>
-              {profile.is_repo_admin ? (
-                <FileSpreadsheet className="h-4 w-4 text-[#1e3a8a]" />
-              ) : (
-                <Users className="h-4 w-4 text-[#1e3a8a]" />
-              )}
+              <span className="icon-tile h-8 w-8 rounded-lg">
+                {profile.is_repo_admin ? (
+                  <FileSpreadsheet className="h-4 w-4" />
+                ) : (
+                  <Users className="h-4 w-4" />
+                )}
+              </span>
             </div>
-            <p className="mt-2 text-base font-semibold text-slate-900">
+            <p className="mt-2 text-base font-bold text-slate-900">
               {profile.is_repo_admin ? "Manage Exam Papers" : "SY IT Students"}
             </p>
-            <p className="mt-1 text-xs text-[#1e3a8a]">Open section &rarr;</p>
+            <p className="mt-1 text-xs text-indigo-700">Open section &rarr;</p>
           </Link>
         </section>
 
         {/* Recent Uploads & Notices */}
         <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+          <section className="card-surface rounded-2xl p-6 shadow-xs" style={{ "--i": 5 } as React.CSSProperties}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#1e3a8a]" />
+                <span className="icon-tile accent-violet h-7 w-7 rounded-lg"><FileText className="h-4 w-4" /></span>
                 <h2 className="text-base font-semibold text-slate-900">
                   Your Recent Notes
                 </h2>
               </div>
               <Link
                 href="/faculty-notes"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e3a8a] hover:underline"
+                className="group inline-flex items-center gap-1 text-xs font-bold text-indigo-700 transition-colors hover:text-fuchsia-600"
               >
                 <span>Manage all</span>
-                <ArrowRight className="h-3 w-3" />
+                <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
             <div className="mt-4 space-y-3">
               {myNotes && myNotes.length > 0 ? (
-                (myNotes as FacultyNoteItem[]).map((note) => (
+                (myNotes as FacultyNoteItem[]).map((note, idx) => (
                   <div
                     key={note.id}
-                    className="rounded-lg border border-slate-200 bg-slate-50/50 p-3.5"
+                    style={{ "--i": idx + 6 } as React.CSSProperties}
+                    className="reveal rounded-xl border border-violet-100 bg-gradient-to-r from-violet-50/60 to-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-200/50"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-slate-900">
                         {note.title}
                       </p>
-                      <span className="rounded bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-[#1e3a8a]">
+                      <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-700">
                         {note.subject?.short_code || "Subject"}
                       </span>
                     </div>
@@ -192,28 +199,29 @@ export default async function FacultyDashboardPage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+          <section className="card-surface rounded-2xl p-6 shadow-xs" style={{ "--i": 6 } as React.CSSProperties}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Bell className="h-4 w-4 text-[#1e3a8a]" />
+                <span className="icon-tile accent-rose h-7 w-7 rounded-lg"><Bell className="h-4 w-4" /></span>
                 <h2 className="text-base font-semibold text-slate-900">
                   Your Recent Notices
                 </h2>
               </div>
               <Link
                 href="/notices"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#1e3a8a] hover:underline"
+                className="group inline-flex items-center gap-1 text-xs font-bold text-indigo-700 transition-colors hover:text-fuchsia-600"
               >
                 <span>Manage all</span>
-                <ArrowRight className="h-3 w-3" />
+                <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
             <div className="mt-4 space-y-3">
               {myNotices && myNotices.length > 0 ? (
-                (myNotices as NoticeItem[]).map((notice) => (
+                (myNotices as NoticeItem[]).map((notice, idx) => (
                   <div
                     key={notice.id}
-                    className="rounded-lg border border-slate-200 bg-slate-50/50 p-3.5"
+                    style={{ "--i": idx + 6 } as React.CSSProperties}
+                    className="reveal rounded-xl border border-rose-100 bg-gradient-to-r from-rose-50/60 to-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rose-200/50"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-slate-900">
@@ -241,16 +249,16 @@ export default async function FacultyDashboardPage() {
         <section className="flex flex-wrap gap-3">
           <Link
             href="/mini-tools"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 btn-secondary"
           >
-            <Calculator className="h-4 w-4 text-[#1e3a8a]" />
+            <Calculator className="h-4 w-4 text-indigo-700" />
             <span>Open SGPA & Attendance Tools</span>
           </Link>
           <Link
             href="/directory"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 btn-secondary"
           >
-            <Users className="h-4 w-4 text-[#1e3a8a]" />
+            <Users className="h-4 w-4 text-indigo-700" />
             <span>View Student Directory</span>
           </Link>
         </section>

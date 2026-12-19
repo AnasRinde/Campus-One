@@ -55,6 +55,7 @@ export async function PATCH(
     full_name?: string;
     role?: UserRole;
     is_repo_admin?: boolean;
+    can_post_community?: boolean;
     roll_number?: string | null;
     department?: string;
     academic_year?: string;
@@ -102,6 +103,14 @@ export async function PATCH(
     if (body.is_repo_admin !== undefined) {
       updates.is_repo_admin =
         body.role === "super_admin" ? true : Boolean(body.is_repo_admin);
+    }
+    if (body.can_post_community !== undefined || body.role !== undefined) {
+      // Only students carry the flag; faculty/admin lose it when their role changes.
+      const targetRole = body.role;
+      updates.can_post_community =
+        targetRole !== undefined && targetRole !== "student"
+          ? false
+          : Boolean(body.can_post_community);
     }
     if (body.roll_number !== undefined) {
       updates.roll_number = body.roll_number?.trim() || null;

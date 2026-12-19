@@ -24,9 +24,9 @@ export default function StudentDirectoryClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 card-surface hero-banner rounded-2xl p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-gradient text-2xl font-extrabold tracking-tight">
             Student Information & Directory
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -41,17 +41,17 @@ export default function StudentDirectoryClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name or roll number..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-blue-800 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
           />
         </div>
       </div>
 
       {filtered.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden card-surface rounded-xl shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-indigo-100 bg-gradient-to-r from-indigo-50 via-violet-50 to-pink-50 text-xs font-bold uppercase tracking-wider text-indigo-700">
                   <th className="px-5 py-3">Student Name</th>
                   <th className="px-5 py-3">Roll Number</th>
                   <th className="px-5 py-3">Department</th>
@@ -60,7 +60,7 @@ export default function StudentDirectoryClient({
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filtered.map((student) => (
-                  <tr key={student.id} className="hover:bg-slate-50/70">
+                  <tr key={student.id} className="transition-colors duration-200 hover:bg-indigo-50/60">
                     <td className="px-5 py-3.5 font-medium text-slate-900">
                       {student.full_name}
                     </td>
